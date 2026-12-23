@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CART3R AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b12;color:white;font-family:Arial,sans-serif}
+header{padding:22px;text-align:center;background:#111522;border-bottom:1px solid #292e40}
+h1{margin:0;color:#8c7bff;font-size:30px}
+header p{color:#9299ae;margin:8px 0 0}
+nav{display:flex;gap:8px;padding:12px;justify-content:center;flex-wrap:wrap}
+button{border:0;border-radius:12px;padding:13px 17px;background:#242a3d;color:white;font-size:15px}
+button.active{background:#7059ed}
+main{max-width:650px;margin:auto;padding:15px}
+.panel{display:none;background:#141a29;padding:20px;border-radius:18px}
+.panel.active{display:block}
+h2{margin-top:0}
+textarea{width:100%;height:120px;background:#090e19;color:white;border:1px solid #353d55;border-radius:12px;padding:14px;font-size:16px;resize:vertical}
+.action{width:100%;margin-top:12px;background:#7059ed}
+.note{color:#9da5bc;font-size:13px;line-height:1.5;margin-top:14px}
+#messages{height:260px;overflow:auto;background:#090e19;border-radius:12px;padding:12px;margin-bottom:12px}
+.msg{padding:10px;margin:7px 0;background:#252c42;border-radius:10px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #353d55;background:#090e19;color:white}
+</style>
+</head>
+<body>
+<header>
+<h1>✦ CART3R AI</h1>
+<p>Твоя личная AI-платформа</p>
+</header>
+<nav>
+<button class="active" onclick="show('chat',this)">💬 Чат</button>
+<button onclick="show('image',this)">🎨 Картинки</button>
+<button onclick="show('video',this)">🎬 Видео</button>
+</nav>
+<main>
+<section id="chat" class="panel active">
+<h2>AI Chat</h2>
+<div id="messages"><div class="msg">Привет! Я CART3R AI. Скоро мы подключим сюда ИИ-модель.</div></div>
+<input id="question" placeholder="Напиши сообщение...">
+<button class="action" onclick="send()">Отправить</button>
+<p class="note">Для ответов ИИ нужно подключить бесплатную модель.</p>
+</section>
+<section id="image" class="panel">
+<h2>🎨 Генерация картинок</h2>
+<textarea id="imagePrompt" placeholder="Опиши картинку, которую хочешь создать..."></textarea>
+<button class="action" onclick="alert('Следующий шаг — подключение бесплатной модели генерации изображений.')">Создать картинку</button>
+<p class="note">Генератор подключим на следующем этапе.</p>
+</section>
+<section id="video" class="panel">
+<h2>🎬 Генерация видео</h2>
+<textarea id="videoPrompt" placeholder="Опиши видео, которое хочешь создать..."></textarea>
+<button class="action" onclick="alert('Следующий шаг — подключение бесплатной модели генерации видео.')">Создать видео</button>
+<p class="note">Цель — видео до 15 секунд. Бесплатная модель может иметь очередь и лимиты.</p>
+</section>
+</main>
+<script>
+function show(id,btn){
+document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+btn.classList.add('active');
+}
+function send(){
+let q=document.getElementById('question');
+if(!q.value.trim())return;
+let m=document.getElementById('messages');
+m.innerHTML+='<div class="msg"><b>Ты:</b> '+q.value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</div>';
+m.innerHTML+='<div class="msg">ИИ-модель пока не подключена. Мы подключим её следующим шагом.</div>';
+q.value='';
+m.scrollTop=m.scrollHeight;
+}
+</script>
+</body>
+</html>
